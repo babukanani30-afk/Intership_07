@@ -1,0 +1,2 @@
+using System.Web.Mvc; using BloodDonorFinder.Infrastructure; using BloodDonorFinder.Models;
+namespace BloodDonorFinder.Controllers { public class HomeController : SecureController { public ActionResult Index() { var vm=new DashboardViewModel {Donors=Repository.Count("donors","available=1"),OpenRequests=Repository.Count("blood_requests","status='Pending'"),Donations=Repository.Count("donations"),Users=Repository.Count("users"),RecentRequests=Repository.Requests("all",0)}; return View(vm); } } }
